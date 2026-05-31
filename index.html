@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 11th Birthday Hailey!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f2 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        #hint-text {
+            color: #636e72;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            height: 60px; /* Increased height to comfortably hold two lines of text */
+            max-width: 90%;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* The Box Container Stage */
+        .stage {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Image Display Settings */
+        .card-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            user-select: none;
+            pointer-events: none; 
+            transition: transform 0.2s ease;
+        }
+
+        /* Reset Button Styling */
+        #reset-btn {
+            margin-top: 25px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: bold;
+            color: white;
+            background-color: #ff7675;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 118, 117, 0.4);
+            opacity: 0;
+            transform: scale(0.8);
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #reset-btn.show {
+            opacity: 1;
+            transform: scale(1);
+            visibility: visible;
+        }
+
+        #reset-btn:active {
+            transform: scale(0.95);
+            background-color: #e84393;
+        }
+
+        /* ANIMATION TRIGGERS */
+        @keyframes boxShake {
+            0% { transform: scale(1) rotate(0deg); }
+            20% { transform: scale(1.05) rotate(-4deg); }
+            40% { transform: scale(0.95) rotate(4deg); }
+            60% { transform: scale(1.02) rotate(-2deg); }
+            80% { transform: scale(0.98) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .shake {
+            animation: boxShake 0.4s ease-in-out;
+        }
+
+        @keyframes popOut {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        .pop-finale {
+            animation: popOut 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .floating {
+            animation: floatingAnim 3s ease-in-out infinite alternate;
+        }
+        @keyframes floatingAnim {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 id="main-title">A Special Gift Box 🎁</h1>
+    <div id="hint-text">Tap the gift box to open it!</div>
+
+    <div class="stage" id="cardStage">
+        <img src="WhatsApp Image 2026-05-31 at 23.48.30.jpeg" id="displayImage" class="card-image" alt="Birthday Card Stage">
+    </div>
+
+    <button id="reset-btn">Close Box & Reset ↩</button>
+
+    <script>
+        let clickCount = 0;
+        const totalClicksNeeded = 4;
+
+        const images = [
+            "WhatsApp Image 2026-05-31 at 23.48.30.jpeg",     
+            "WhatsApp Image 2026-05-31 at 23.48.30 (1).jpeg", 
+            "WhatsApp Image 2026-05-31 at 23.48.30 (2).jpeg", 
+            "WhatsApp Image 2026-05-31 at 23.48.30 (3).jpeg"  
+        ];
+
+        const stage = document.getElementById('cardStage');
+        const displayImage = document.getElementById('displayImage');
+        const hintText = document.getElementById('hint-text');
+        const mainTitle = document.getElementById('main-title');
+        const resetBtn = document.getElementById('reset-btn');
+
+        // Handle card clicking progression
+        stage.addEventListener('click', () => {
+            if (clickCount >= totalClicksNeeded) return; 
+
+            clickCount++;
+
+            if (clickCount === 1) {
+                displayImage.src = images[1];
+                triggerEffect('shake');
+                hintText.innerText = "Look! Someone's hand is checking out! Tap again!";
+            } 
+            else if (clickCount === 2) {
+                displayImage.src = images[2];
+                triggerEffect('shake');
+                hintText.innerText = "He is looking at you! Keep tapping!";
+            } 
+            else if (clickCount === 3) {
+                triggerEffect('shake');
+                hintText.innerText = "One more tap to see the surprise!! ✨";
+            } 
+            else if (clickCount === totalClicksNeeded) {
+                displayImage.src = images[3];
+                triggerEffect('pop-finale');
+                
+                setTimeout(() => {
+                    displayImage.classList.add('floating');
+                }, 600);
+
+                // Updated customized strings
+                mainTitle.innerText = "Happy Birthday Hailey!";
+                hintText.innerHTML = "Yay! You received a gift from little fat yay!<br>~From 大表哥";
+                hintText.style.color = "#ff7675";
+
+                // Fade in the reset button
+                resetBtn.classList.add('show');
+            }
+        });
+
+        // Handle resetting the card back to step 0
+        resetBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Stops the event from instantly triggering a card click
+            
+            // Reset state variables
+            clickCount = 0;
+            
+            // Reset layout and animations
+            displayImage.classList.remove('shake', 'pop-finale', 'floating');
+            displayImage.src = images[0];
+            void displayImage.offsetWidth; // Refresh element
+            
+            // Reset text strings
+            mainTitle.innerText = "A Special Gift Box 🎁";
+            hintText.innerText = "Tap the gift box to open it!";
+            hintText.style.color = "#636e72";
+            
+            // Hide the reset button
+            resetBtn.classList.remove('show');
+        });
+
+        function triggerEffect(className) {
+            displayImage.classList.remove('shake', 'pop-finale');
+            void displayImage.offsetWidth; 
+            displayImage.classList.add(className);
+        }
+    </script>
+</body>
+</html>
